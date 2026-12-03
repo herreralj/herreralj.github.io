@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Name - Personal Website</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9fb;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Left Column (Sidebar) */
+        .sidebar {
+            width: 260px;
+            background-color: #1e293b;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+            position: fixed;
+            height: 100vh;
+        }
+
+        .sidebar h2 {
+            font-size: 1.4rem;
+            margin-bottom: 5px;
+            text-align: center;
+        }
+
+        .sidebar p.tagline {
+            font-size: 0.9rem;
+            color: #94a3b8;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .nav-buttons {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .nav-buttons button {
+            width: 100%;
+            padding: 12px 20px;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #e2e8f0;
+            background-color: transparent;
+            border: 1px solid #334155;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .nav-buttons button:hover,
+        .nav-buttons button.active {
+            background-color: #3b82f6;
+            border-color: #3b82f6;
+            color: #ffffff;
+        }
+
+        /* Main Center Content Area */
+        .main-content {
+            margin-left: 260px; /* Matches sidebar width */
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 60px 40px;
+        }
+
+        .container {
+            max-width: 720px;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* Centered Profile Picture */
+        .profile-pic {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #ffffff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            background-color: #cbd5e1;
+        }
+
+        /* Tab Content Sections */
+        .content-section {
+            display: none;
+            text-align: left;
+            background: #ffffff;
+            padding: 35px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .content-section h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #0f172a;
+        }
+
+        .content-section p {
+            margin-bottom: 16px;
+            color: #475569;
+        }
+
+        /* Responsive Layout for Mobile */
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+                padding: 25px 20px;
+            }
+
+            .sidebar p.tagline {
+                margin-bottom: 20px;
+            }
+
+            .nav-buttons {
+                flex-direction: row;
+                justify-content: center;
+            }
+
+            .nav-buttons button {
+                width: auto;
+                padding: 10px 18px;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Left Column -->
+    <aside class="sidebar">
+        <h2>Your Name</h2>
+        <p class="tagline">Researcher / Title</p>
+        
+        <nav class="nav-buttons">
+            <button class="active" onclick="showSection('bio', this)">Bio</button>
+            <button onclick="showSection('cv', this)">CV</button>
+            <button onclick="showSection('research', this)">Research</button>
+        </nav>
+    </aside>
+
+    <!-- Main Center Area -->
+    <main class="main-content">
+        <div class="container">
+            
+            <!-- Picture in the Middle -->
+            <!-- Replace the src URL below with the path to your own photo -->
+            <img src="https://placeholder.com" alt="Profile Picture" class="profile-pic">
+
+            <!-- Bio Section (Default View) -->
+            <section id="bio" class="content-section active">
+                <h1>About Me</h1>
+                <p>
+                    Welcome to my personal website. I am a [Your Role/Title] at [University or Organization], where my work focuses on [Your Main Field or Interest]. 
+                </p>
+                <p>
+                    Prior to my current position, I completed my [Degree] in [Subject] at [Institution]. Feel free to explore my curriculum vitae and current research projects using the navigation buttons on the left.
+                </p>
+            </section>
+
+            <!-- CV Section -->
+            <section id="cv" class="content-section">
+                <h1>Curriculum Vitae</h1>
+                <p><strong>Education</strong></p>
+                <p>Ph.D. in [Field], [University Name] — 2024</p>
+                <p>B.S. in [Field], [University Name] — 2020</p>
+                <br>
+                <p><strong>Experience</strong></p>
+                <p>[Position Title], [Institution/Company] — Present</p>
+                <br>
+                <p><a href="your-cv.pdf" target="_blank">Download Full CV (PDF)</a></p>
+            </section>
+
+            <!-- Research Section -->
+            <section id="research" class="content-section">
+                <h1>Research</h1>
+                <p><strong>Project Title One</strong></p>
+                <p>A brief summary of your research topic, methodologies, and key findings or goals.</p>
+                <br>
+                <p><strong>Project Title Two</strong></p>
+                <p>A description of another publication, working paper, or ongoing study.</p>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Simple JavaScript to Switch Tabs -->
+    <script>
+        function showSection(sectionId, clickedButton) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(sec => sec.classList.remove('active'));
+
+            // Remove active state from all buttons
+            const buttons = document.querySelectorAll('.nav-buttons button');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            // Show the selected section and highlight button
+            document.getElementById(sectionId).classList.add('active');
+            clickedButton.classList.add('active');
+        }
+    </script>
+
+</body>
+</html>
